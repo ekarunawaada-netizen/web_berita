@@ -1,0 +1,120 @@
+services:
+  # PHP-FPM 8.3
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: beritaai_php
+    volumes:
+      - .:/var/www/html
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - beritaai_network
+    environment:
+      - APP_ENV=local
+
+  # Nginx
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: beritaai_nginx
+    ports:
+      - "8000:80"
+      - "443:443"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+    networks:
+      - beritaai_network
+
+  # PostgreSQL 16 (Supabase-compatible)
+  postgres:
+    image: postgres:16-alpine
+    container_name: beritaai_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: beritaai
+      POSTGRES_USER: beritaai
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - beritaai_postgres:/var/lib/postgresql/data
+    networks:
+      - beritaai_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U beritaai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 7
+  redis:
+    image: redis:7.2-alpine
+    container_name: beritaai_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - beritaai_redis:/data
+    networks:
+      - beritaai_network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+
+  # Queue Worker (Laravel Horizon)
+  horizon:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: beritaai_horizon
+    command: php artisan horizon
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - beritaai_network
+    restart: on-failure
+
+  # Scheduler (Cron)
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: beritaai_scheduler
+    command: >
+      sh -c "while true; do php artisan schedule:run --verbose; sleep 60; done"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - beritaai_network
+    restart: on-failure
+
+  # Mailpit (Dev email catcher)
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: beritaai_mailpit
+    ports:
+      - "8025:8025"  # Web UI
+      - "1025:1025"  # SMTP
+    networks:
+      - beritaai_network
+
+networks:
+  beritaai_network:
+    driver: bridge
+
+volumes:
+  beritaai_postgres:
+    driver: local
+  beritaai_redis:
+    driver: local

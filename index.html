@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeritaAI — Portal Berita Real-Time Bertenaga AI</title>
+  <meta name="description" content="Portal berita terkini, real-time, dan bertenaga kecerdasan buatan. Berita terpercaya dari berbagai sumber, diproses dan dikurasi oleh AI." />
+  <meta property="og:title" content="BeritaAI — Portal Berita Real-Time" />
+  <meta property="og:description" content="Portal berita terkini, real-time, bertenaga AI." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://beritaai.id/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <!-- JSON-LD Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "BeritaAI",
+    "url": "https://beritaai.id",
+    "description": "Portal berita real-time bertenaga kecerdasan buatan"
+  }
+  </script>
+</head>
+<body>
+
+<!-- ========= NAVIGATION ========= -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Menu utama">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" aria-label="BeritaAI - Halaman Utama">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">BeritaAI</span>
+      </a>
+
+      <nav class="navbar-nav" aria-label="Navigasi kategori">
+        <a href="index.html" class="nav-link active" aria-current="page">Beranda</a>
+        <a href="kategori.html?cat=teknologi" class="nav-link">Teknologi</a>
+        <a href="kategori.html?cat=bisnis" class="nav-link">Bisnis</a>
+        <a href="kategori.html?cat=olahraga" class="nav-link">Olahraga</a>
+        <a href="kategori.html?cat=hiburan" class="nav-link">Hiburan</a>
+        <a href="kategori.html?cat=sains" class="nav-link">Sains</a>
+        <a href="kategori.html?cat=internasional" class="nav-link">Internasional</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <div class="search-bar" role="search">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="search-input" placeholder="Cari berita..." aria-label="Cari berita" />
+        </div>
+        <button class="icon-btn notif-btn" id="notif-btn" aria-label="Notifikasi" title="Notifikasi">
+          🔔
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle tema gelap/terang" title="Toggle tema">
+          🌙
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm" id="login-btn">Masuk</a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu mobile" aria-hidden="true">
+  <a href="index.html" class="mobile-nav-link">🏠 Beranda</a>
+  <a href="kategori.html?cat=teknologi" class="mobile-nav-link">💻 Teknologi</a>
+  <a href="kategori.html?cat=bisnis" class="mobile-nav-link">📊 Bisnis</a>
+  <a href="kategori.html?cat=olahraga" class="mobile-nav-link">⚽ Olahraga</a>
+  <a href="kategori.html?cat=hiburan" class="mobile-nav-link">🎬 Hiburan</a>
+  <a href="kategori.html?cat=sains" class="mobile-nav-link">🔬 Sains</a>
+  <a href="kategori.html?cat=internasional" class="mobile-nav-link">🌏 Internasional</a>
+  <div style="height:1px;background:var(--border-color);margin:12px 0"></div>
+  <a href="login.html" class="mobile-nav-link">🔑 Masuk / Daftar</a>
+</div>
+
+<!-- ========= BREAKING NEWS TICKER ========= -->
+<div class="breaking-ticker" style="margin-top:64px" role="marquee" aria-label="Berita terkini berjalan">
+  <div class="ticker-inner container">
+    <div class="ticker-label">
+      <span>🔴</span> BREAKING
+    </div>
+    <div class="ticker-track">
+      <div class="ticker-scroll" id="ticker-scroll">
+        <span class="ticker-item">Indonesia catat pertumbuhan ekonomi 5,3% pada Q1 2026 ⚡</span>
+        <span class="ticker-item ticker-separator">•</span>
+        <span class="ticker-item">Apple umumkan chip M5 Ultra dengan kemampuan AI terbaru ⚡</span>
+        <span class="ticker-item ticker-separator">•</span>
+        <span class="ticker-item">Timnas Indonesia lolos ke babak final Piala Asia 2026 ⚡</span>
+        <span class="ticker-item ticker-separator">•</span>
+        <span class="ticker-item">WHO tetapkan standar baru kualitas udara untuk negara berkembang ⚡</span>
+        <span class="ticker-item ticker-separator">•</span>
+        <span class="ticker-item">SpaceX berhasil luncurkan misi Starship generasi ke-5 ⚡</span>
+        <span class="ticker-item ticker-separator">•</span>
+        <span class="ticker-item">IHSG melemah 1,2% di awal perdagangan pagi ini ⚡</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= HERO SECTION ========= -->
+<section class="hero" aria-label="Berita utama pilihan">
+  <div class="hero-bg">
+    <div class="hero-bg-img" aria-hidden="true"></div>
+    <div class="hero-bg-gradient" aria-hidden="true"></div>
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Main Headline -->
+        <article class="hero-main">
+          <div class="hero-main-image">
+            <img src="assets/images/news_placeholder.png" alt="Ilustrasi berita utama" loading="eager" />
+            <div class="hero-main-image-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="hero-main-info">
+            <div class="hero-cat-row">
+              <span class="badge badge-live">🔴 LIVE</span>
+              <span class="badge badge-blue">Teknologi</span>
+              <span class="ai-tag">🤖 AI Generated</span>
+            </div>
+            <h1 class="hero-title">
+              <a href="artikel.html">OpenAI Rilis GPT-5: Model AI Paling Canggih yang Mampu Menulis Kode seperti Senior Engineer</a>
+            </h1>
+            <p class="hero-excerpt">
+              OpenAI secara resmi mengumumkan GPT-5, model bahasa besar terbaru mereka yang mengklaim kemampuan penalaran kode setara dengan senior software engineer. Model ini juga dilengkapi kemampuan multimodal yang lebih baik dari pendahulunya.
+            </p>
+            <div class="hero-meta">
+              <span class="hero-meta-item">🤖 BeritaAI Redaksi</span>
+              <span class="hero-meta-item">🕐 2 jam lalu</span>
+              <span class="hero-meta-item">👁 12.4K</span>
+              <span class="hero-meta-item">⏱ 5 mnt baca</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar Highlights -->
+        <div class="hero-sidebar" aria-label="Berita pilihan lainnya">
+          <article class="hero-sidebar-card">
+            <div class="hero-sidebar-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita Bisnis" loading="lazy" />
+            </div>
+            <div class="hero-sidebar-card-body">
+              <div style="margin-bottom:8px"><span class="badge badge-yellow">Bisnis</span></div>
+              <h2 class="hero-sidebar-card-title">
+                <a href="artikel.html">Rupiah Menguat ke Level Rp 15.200/USD di Tengah Optimisme Pasar Global</a>
+              </h2>
+              <div class="hero-sidebar-card-meta">
+                <span>📊 Ekonomi</span>
+                <span>1 jam lalu</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-sidebar-card">
+            <div class="hero-sidebar-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita Sains" loading="lazy" />
+            </div>
+            <div class="hero-sidebar-card-body">
+              <div style="margin-bottom:8px"><span class="badge badge-green">Sains</span></div>
+              <h2 class="hero-sidebar-card-title">
+                <a href="artikel.html">Ilmuwan Temukan Metode Baru Konversi CO2 menjadi Bahan Bakar Ramah Lingkungan</a>
+              </h2>
+              <div class="hero-sidebar-card-meta">
+                <span>🔬 Riset</span>
+                <span>3 jam lalu</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-sidebar-card">
+            <div class="hero-sidebar-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita Olahraga" loading="lazy" />
+            </div>
+            <div class="hero-sidebar-card-body">
+              <div style="margin-bottom:8px"><span class="badge badge-red">Olahraga</span></div>
+              <h2 class="hero-sidebar-card-title">
+                <a href="artikel.html">Garuda Muda Menang 3-0 Lawan Vietnam di Penyisihan Grup Piala Asia</a>
+              </h2>
+              <div class="hero-sidebar-card-meta">
+                <span>⚽ Sepak Bola</span>
+                <span>5 jam lalu</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= MAIN CONTENT ========= -->
+<main id="main-content">
+  <div class="container">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" role="complementary" aria-label="Statistik portal hari ini">
+      <div class="stat-item">
+        <span class="stat-icon">📰</span>
+        <div>
+          <div class="stat-num" id="stat-articles">2,847</div>
+          <div class="stat-label">Artikel Hari Ini</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🤖</span>
+        <div>
+          <div class="stat-num" id="stat-ai">2,190</div>
+          <div class="stat-label">Dibuat AI</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">✍️</span>
+        <div>
+          <div class="stat-num" id="stat-human">657</div>
+          <div class="stat-label">Jurnalis</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">👥</span>
+        <div>
+          <div class="stat-num" id="stat-readers">148K</div>
+          <div class="stat-label">Pembaca Aktif</div>
+        </div>
+      </div>
+      <div style="margin-left:auto">
+        <span class="badge badge-green" style="font-size:12px">🟢 Sistem Normal</span>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" role="tablist" aria-label="Filter kategori berita">
+      <button class="cat-tab active" role="tab" aria-selected="true" id="tab-semua" data-cat="semua">Semua</button>
+      <button class="cat-tab" role="tab" aria-selected="false" id="tab-teknologi" data-cat="teknologi">💻 Teknologi</button>
+      <button class="cat-tab" role="tab" aria-selected="false" id="tab-bisnis" data-cat="bisnis">📊 Bisnis</button>
+      <button class="cat-tab" role="tab" aria-selected="false" id="tab-olahraga" data-cat="olahraga">⚽ Olahraga</button>
+      <button class="cat-tab" role="tab" aria-selected="false" id="tab-hiburan" data-cat="hiburan">🎬 Hiburan</button>
+      <button class="cat-tab" role="tab" aria-selected="false" id="tab-sains" data-cat="sains">🔬 Sains</button>
+      <button class="cat-tab" role="tab" aria-selected="false" id="tab-internasional" data-cat="internasional">🌏 Internasional</button>
+    </div>
+
+    <div class="page-layout">
+      <!-- Main Column -->
+      <section aria-label="Daftar berita terkini">
+
+        <!-- Terkini Section -->
+        <div class="section-header">
+          <h2 class="section-title">Berita Terkini</h2>
+          <a href="kategori.html" class="view-all">Lihat Semua →</a>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+
+          <article class="news-card" data-cat="teknologi">
+            <div class="news-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Ilustrasi artikel teknologi" loading="lazy" />
+              <div class="news-card-img-overlay" aria-hidden="true"></div>
+              <div class="news-card-cat"><span class="badge badge-blue">Teknologi</span></div>
+              <div class="news-card-ai"><span class="ai-tag">🤖 AI</span></div>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="artikel.html">Meta Hadirkan AR Glasses Generasi Baru: Bisa Terjemahkan Bahasa Real-Time di Depan Mata</a></h3>
+              <p class="news-card-excerpt">Meta akhirnya meluncurkan kacamata AR terbarunya dengan kemampuan terjemahan bahasa secara real-time, menggabungkan AI multimodal dan sensor LiDAR canggih.</p>
+              <div class="news-card-footer">
+                <div class="news-card-meta">
+                  <span class="news-card-meta-item">⏱ 4 mnt</span>
+                  <span class="news-card-meta-item">🕐 1j lalu</span>
+                  <span class="news-card-meta-item">👁 8.2K</span>
+                </div>
+                <div class="news-card-actions">
+                  <button class="card-action-btn" aria-label="Bagikan artikel" title="Bagikan">📤</button>
+                  <button class="card-action-btn" aria-label="Simpan artikel" title="Simpan">🔖</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card" data-cat="bisnis">
+            <div class="news-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Ilustrasi artikel bisnis" loading="lazy" />
+              <div class="news-card-img-overlay" aria-hidden="true"></div>
+              <div class="news-card-cat"><span class="badge badge-yellow">Bisnis</span></div>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="artikel.html">Bank Indonesia Pertahankan Suku Bunga 6,25% di Tengah Tekanan Inflasi Global</a></h3>
+              <p class="news-card-excerpt">Rapat Dewan Gubernur Bank Indonesia memutuskan untuk mempertahankan BI Rate di level 6,25% dengan mempertimbangkan kondisi global.</p>
+              <div class="news-card-footer">
+                <div class="news-card-meta">
+                  <span class="news-card-meta-item">⏱ 3 mnt</span>
+                  <span class="news-card-meta-item">🕐 2j lalu</span>
+                  <span class="news-card-meta-item">👁 5.7K</span>
+                </div>
+                <div class="news-card-actions">
+                  <button class="card-action-btn" aria-label="Bagikan artikel" title="Bagikan">📤</button>
+                  <button class="card-action-btn" aria-label="Simpan artikel" title="Simpan">🔖</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card" data-cat="internasional">
+            <div class="news-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Ilustrasi artikel internasional" loading="lazy" />
+              <div class="news-card-img-overlay" aria-hidden="true"></div>
+              <div class="news-card-cat"><span class="badge badge-purple">Internasional</span></div>
+              <div class="news-card-ai"><span class="ai-tag">🤖 AI</span></div>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="artikel.html">KTT G20 Brazil Sepakati Kerangka Pajak Minimum Global 15% untuk Perusahaan Multinasional</a></h3>
+              <p class="news-card-excerpt">Para pemimpin G20 yang bertemu di Rio de Janeiro resmi menandatangani deklarasi bersama mengenai penerapan pajak global minimum.</p>
+              <div class="news-card-footer">
+                <div class="news-card-meta">
+                  <span class="news-card-meta-item">⏱ 6 mnt</span>
+                  <span class="news-card-meta-item">🕐 3j lalu</span>
+                  <span class="news-card-meta-item">👁 9.1K</span>
+                </div>
+                <div class="news-card-actions">
+                  <button class="card-action-btn" aria-label="Bagikan artikel" title="Bagikan">📤</button>
+                  <button class="card-action-btn" aria-label="Simpan artikel" title="Simpan">🔖</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card" data-cat="olahraga">
+            <div class="news-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Ilustrasi artikel olahraga" loading="lazy" />
+              <div class="news-card-img-overlay" aria-hidden="true"></div>
+              <div class="news-card-cat"><span class="badge badge-red">Olahraga</span></div>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="artikel.html">Lionel Messi Umumkan Pensiun dari Sepak Bola Internasional Setelah 2026 World Cup</a></h3>
+              <p class="news-card-excerpt">Megabintang Argentina Lionel Messi mengumumkan bahwa Piala Dunia 2026 akan menjadi turnamen internasional terakhirnya bersama La Albiceleste.</p>
+              <div class="news-card-footer">
+                <div class="news-card-meta">
+                  <span class="news-card-meta-item">⏱ 5 mnt</span>
+                  <span class="news-card-meta-item">🕐 4j lalu</span>
+                  <span class="news-card-meta-item">👁 24K</span>
+                </div>
+                <div class="news-card-actions">
+                  <button class="card-action-btn" aria-label="Bagikan artikel" title="Bagikan">📤</button>
+                  <button class="card-action-btn" aria-label="Simpan artikel" title="Simpan">🔖</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card" data-cat="sains">
+            <div class="news-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Ilustrasi artikel sains" loading="lazy" />
+              <div class="news-card-img-overlay" aria-hidden="true"></div>
+              <div class="news-card-cat"><span class="badge badge-green">Sains</span></div>
+              <div class="news-card-ai"><span class="ai-tag">🤖 AI</span></div>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="artikel.html">NASA Konfirmasi Bukti Air Cair di Bawah Permukaan Europa, Bulan Terbesar Jupiter</a></h3>
+              <p class="news-card-excerpt">Misi Clipper NASA berhasil mendeteksi sinyal yang mengkonfirmasi keberadaan lautan air cair di bawah lapisan es Europa, membuka peluang kehidupan.</p>
+              <div class="news-card-footer">
+                <div class="news-card-meta">
+                  <span class="news-card-meta-item">⏱ 7 mnt</span>
+                  <span class="news-card-meta-item">🕐 5j lalu</span>
+                  <span class="news-card-meta-item">👁 18K</span>
+                </div>
+                <div class="news-card-actions">
+                  <button class="card-action-btn" aria-label="Bagikan artikel" title="Bagikan">📤</button>
+                  <button class="card-action-btn" aria-label="Simpan artikel" title="Simpan">🔖</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card" data-cat="hiburan">
+            <div class="news-card-img">
+              <img src="assets/images/news_placeholder.png" alt="Ilustrasi artikel hiburan" loading="lazy" />
+              <div class="news-card-img-overlay" aria-hidden="true"></div>
+              <div class="news-card-cat"><span class="badge badge-purple">Hiburan</span></div>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="artikel.html">Film "Dune: Messiah" Resmi Dikonfirmasi Warner Bros, Rilis 2027 dengan Sutradara Denis Villeneuve</a></h3>
+              <p class="news-card-excerpt">Sekuel ketiga dari franchise Dune akhirnya dikonfirmasi oleh Warner Bros dengan anggaran produksi lebih dari $300 juta dolar.</p>
+              <div class="news-card-footer">
+                <div class="news-card-meta">
+                  <span class="news-card-meta-item">⏱ 4 mnt</span>
+                  <span class="news-card-meta-item">🕐 6j lalu</span>
+                  <span class="news-card-meta-item">👁 11K</span>
+                </div>
+                <div class="news-card-actions">
+                  <button class="card-action-btn" aria-label="Bagikan artikel" title="Bagikan">📤</button>
+                  <button class="card-action-btn" aria-label="Simpan artikel" title="Simpan">🔖</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- end news-grid -->
+
+        <!-- Pagination -->
+        <nav class="pagination" aria-label="Navigasi halaman berita">
+          <button class="page-btn" aria-label="Halaman sebelumnya">‹</button>
+          <button class="page-btn active" aria-current="page" aria-label="Halaman 1">1</button>
+          <button class="page-btn" aria-label="Halaman 2">2</button>
+          <button class="page-btn" aria-label="Halaman 3">3</button>
+          <button class="page-btn" aria-label="Halaman 4">4</button>
+          <button class="page-btn" aria-label="Halaman 5">5</button>
+          <button class="page-btn" aria-label="Halaman berikutnya">›</button>
+        </nav>
+
+        <!-- Bento Grid Section -->
+        <div class="section-header">
+          <h2 class="section-title">Berita Populer Minggu Ini</h2>
+          <a href="kategori.html" class="view-all">Lihat Semua →</a>
+        </div>
+        <div class="bento-grid" aria-label="Berita populer">
+          <article class="bento-item bento-large">
+            <div class="bento-item-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita populer utama" loading="lazy" style="height:100%;min-height:340px;object-fit:cover;" />
+            </div>
+            <div class="bento-item-overlay">
+              <span class="badge badge-red" style="margin-bottom:8px">🔥 Trending #1</span>
+              <h3 class="bento-item-title">Indonesia Resmi Bergabung dalam BRICS: Dampak Besar untuk Ekonomi Nasional</h3>
+              <div style="font-size:0.78rem;color:rgba(255,255,255,0.6);margin-top:8px">👁 89K views · 8j lalu</div>
+            </div>
+          </article>
+          <article class="bento-item">
+            <div class="bento-item-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita populer" loading="lazy" />
+            </div>
+            <div class="bento-item-overlay">
+              <span class="badge badge-blue" style="margin-bottom:8px">Teknologi</span>
+              <h3 class="bento-item-title">Gojek dan Grab Merger: Super App Terbesar Asia Tenggara Lahir</h3>
+            </div>
+          </article>
+          <article class="bento-item">
+            <div class="bento-item-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita populer" loading="lazy" />
+            </div>
+            <div class="bento-item-overlay">
+              <span class="badge badge-green" style="margin-bottom:8px">Lingkungan</span>
+              <h3 class="bento-item-title">Hutan Kalimantan Dinyatakan Bebas Deforestasi Selama 6 Bulan Berturut-turut</h3>
+            </div>
+          </article>
+          <article class="bento-item bento-wide">
+            <div class="bento-item-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita populer wide" loading="lazy" />
+            </div>
+            <div class="bento-item-overlay">
+              <span class="badge badge-yellow" style="margin-bottom:8px">Ekonomi</span>
+              <h3 class="bento-item-title">Startup Unicorn Indonesia Baru Muncul: Valuasi $1,2 Miliar dari Sektor Agritech</h3>
+            </div>
+          </article>
+          <article class="bento-item">
+            <div class="bento-item-img">
+              <img src="assets/images/news_placeholder.png" alt="Berita populer" loading="lazy" />
+            </div>
+            <div class="bento-item-overlay">
+              <span class="badge badge-purple" style="margin-bottom:8px">Hiburan</span>
+              <h3 class="bento-item-title">Raisa Rilis Album Terbaru "Cakrawala" dengan Kolaborasi AI</h3>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Konten sampingan">
+
+        <!-- AI Panel -->
+        <div class="ai-panel" role="complementary" aria-label="Rekomendasi AI">
+          <div class="ai-panel-header">
+            <span class="ai-panel-icon">🤖</span>
+            <div>
+              <div class="ai-panel-title">AI Insight</div>
+              <div class="ai-panel-subtitle">Rekomendasi cerdas untuk Anda</div>
+            </div>
+          </div>
+          <div class="ai-suggestion">
+            Berdasarkan riwayat bacaan Anda, Anda sangat tertarik dengan <strong>Teknologi & AI</strong>. Berikut adalah 3 artikel yang kemungkinan besar menarik minat Anda hari ini.
+          </div>
+          <div class="ai-suggestion">
+            📊 <strong>Tren hari ini:</strong> Topik tentang "kecerdasan buatan generatif" naik <strong>+340%</strong> dalam 24 jam terakhir.
+          </div>
+        </div>
+
+        <!-- Trending Widget -->
+        <div class="sidebar-widget">
+          <div class="widget-title">🔥 Trending Sekarang</div>
+          <div class="trending-list" aria-label="Daftar artikel trending">
+            <div class="trending-item">
+              <div class="trending-num">01</div>
+              <div class="trending-body">
+                <div class="trending-title"><a href="artikel.html">Indonesia Bergabung BRICS, Apa Artinya untuk Rupiah?</a></div>
+                <div class="trending-meta">89K views · Ekonomi</div>
+              </div>
+            </div>
+            <div class="trending-item">
+              <div class="trending-num">02</div>
+              <div class="trending-body">
+                <div class="trending-title"><a href="artikel.html">GPT-5 Hadir: 10 Hal yang Berubah Total</a></div>
+                <div class="trending-meta">67K views · Teknologi</div>
+              </div>
+            </div>
+            <div class="trending-item">
+              <div class="trending-num">03</div>
+              <div class="trending-body">
+                <div class="trending-title"><a href="artikel.html">Messi Pensiun: Akhir dari Sebuah Era Emas</a></div>
+                <div class="trending-meta">54K views · Olahraga</div>
+              </div>
+            </div>
+            <div class="trending-item">
+              <div class="trending-num">04</div>
+              <div class="trending-body">
+                <div class="trending-title"><a href="artikel.html">Gojek-Grab Merger Rampung, Valuasi $28 Miliar</a></div>
+                <div class="trending-meta">41K views · Bisnis</div>
+              </div>
+            </div>
+            <div class="trending-item">
+              <div class="trending-num">05</div>
+              <div class="trending-body">
+                <div class="trending-title"><a href="artikel.html">NASA Temukan Air di Europa, Bisa Ada Kehidupan?</a></div>
+                <div class="trending-meta">38K views · Sains</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter Widget -->
+        <div class="sidebar-widget">
+          <div class="widget-title">📧 Newsletter Harian</div>
+          <p style="font-size:0.825rem;color:var(--text-secondary);margin-bottom:14px;line-height:1.6">Dapatkan ringkasan AI dari 10 berita paling penting setiap pagi langsung di inbox Anda.</p>
+          <div class="form-group">
+            <input type="email" class="form-input" id="newsletter-email" placeholder="email@anda.com" aria-label="Email untuk newsletter" />
+          </div>
+          <button class="btn btn-primary btn-block" id="newsletter-submit" onclick="handleNewsletterSubmit()">Langganan Gratis ✨</button>
+        </div>
+
+        <!-- Recent List Widget -->
+        <div class="sidebar-widget">
+          <div class="widget-title">📌 Baru Diposting</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="news-list-card">
+              <div class="news-list-card-img"><img src="assets/images/news_placeholder.png" alt="Berita terbaru" loading="lazy" /></div>
+              <div class="news-list-card-body">
+                <div class="news-list-card-title"><a href="artikel.html">Pemerintah Naikkan UMR 2027 Rata-rata 8,7%</a></div>
+                <div class="news-list-card-meta"><span>💼 Ekonomi</span><span>12 mnt lalu</span></div>
+              </div>
+            </div>
+            <div class="news-list-card">
+              <div class="news-list-card-img"><img src="assets/images/news_placeholder.png" alt="Berita terbaru" loading="lazy" /></div>
+              <div class="news-list-card-body">
+                <div class="news-list-card-title"><a href="artikel.html">Samsung Galaxy S26 Bocor: Layar 200Hz dan Baterai 7000mAh</a></div>
+                <div class="news-list-card-meta"><span>💻 Gadget</span><span>28 mnt lalu</span></div>
+              </div>
+            </div>
+            <div class="news-list-card">
+              <div class="news-list-card-img"><img src="assets/images/news_placeholder.png" alt="Berita terbaru" loading="lazy" /></div>
+              <div class="news-list-card-body">
+                <div class="news-list-card-title"><a href="artikel.html">Tim Bulu Tangkis RI Raih 5 Emas di Kejuaraan Dunia BWF</a></div>
+                <div class="news-list-card-meta"><span>🏸 Olahraga</span><span>45 mnt lalu</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div><!-- end page-layout -->
+
+  </div><!-- end container -->
+</main>
+
+<!-- ========= FOOTER ========= -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="logo-text" style="font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:14px">
+          <span style="font-size:20px">⚡</span> BeritaAI
+        </span>
+        <p class="footer-desc">Portal berita real-time bertenaga kecerdasan buatan. Menghadirkan informasi terpercaya, cepat, dan relevan untuk Indonesia.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Twitter BeritaAI" title="Twitter">𝕏</a>
+          <a href="#" class="footer-social-link" aria-label="Instagram BeritaAI" title="Instagram">📷</a>
+          <a href="#" class="footer-social-link" aria-label="YouTube BeritaAI" title="YouTube">▶</a>
+          <a href="#" class="footer-social-link" aria-label="Telegram BeritaAI" title="Telegram">✈</a>
+          <a href="#" class="footer-social-link" aria-label="RSS Feed BeritaAI" title="RSS">📡</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Kategori</div>
+        <div class="footer-links">
+          <a href="kategori.html?cat=teknologi" class="footer-link">💻 Teknologi</a>
+          <a href="kategori.html?cat=bisnis" class="footer-link">📊 Bisnis</a>
+          <a href="kategori.html?cat=olahraga" class="footer-link">⚽ Olahraga</a>
+          <a href="kategori.html?cat=hiburan" class="footer-link">🎬 Hiburan</a>
+          <a href="kategori.html?cat=sains" class="footer-link">🔬 Sains</a>
+          <a href="kategori.html?cat=internasional" class="footer-link">🌏 Internasional</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Perusahaan</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Tentang Kami</a>
+          <a href="#" class="footer-link">Redaksi</a>
+          <a href="#" class="footer-link">Karir</a>
+          <a href="#" class="footer-link">Advertise</a>
+          <a href="#" class="footer-link">Hubungi Kami</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Kebijakan Privasi</a>
+          <a href="#" class="footer-link">Syarat & Ketentuan</a>
+          <a href="#" class="footer-link">Kode Etik Jurnalistik</a>
+          <a href="#" class="footer-link">DMCA / Hak Cipta</a>
+          <a href="#" class="footer-link">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BeritaAI. Hak cipta dilindungi undang-undang.</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span class="ai-tag">🤖 Powered by AI</span>
+        <span>Dibangun dengan ⚡ Laravel 13</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container" aria-live="polite" aria-label="Notifikasi"></div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas halaman" title="Kembali ke atas">↑</button>
+
+<!-- ========= JAVASCRIPT ========= -->
+<script>
+  // === THEME TOGGLE ===
+  const themeToggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
+  }
+  // Load saved theme
+  const savedTheme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  setTheme(savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // === HAMBURGER MENU ===
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+    hamburger.querySelectorAll('span')[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+    hamburger.querySelectorAll('span')[1].style.opacity = isOpen ? '0' : '1';
+    hamburger.querySelectorAll('span')[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+  });
+
+  // === CATEGORY FILTER ===
+  const tabs = document.querySelectorAll('.cat-tab');
+  const cards = document.querySelectorAll('.news-card[data-cat]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const cat = tab.dataset.cat;
+      cards.forEach(card => {
+        if (cat === 'semua' || card.dataset.cat === cat) {
+          card.style.display = '';
+          card.style.animation = 'fadeInUp 0.4s ease both';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // === BACK TO TOP ===
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 500);
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // === TOAST NOTIFICATION ===
+  function showToast(title, message, icon = '📰') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast toast-new-article';
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+      <span class="toast-icon">${icon}</span>
+      <div class="toast-body">
+        <div class="toast-title">${title}</div>
+        <div class="toast-msg">${message}</div>
+      </div>
+      <button class="toast-close" onclick="this.parentElement.remove()" aria-label="Tutup notifikasi">✕</button>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => { if (toast.parentElement) toast.remove(); }, 6000);
+  }
+
+  // Simulate real-time news toast
+  setTimeout(() => {
+    showToast('Berita Baru Tersedia', 'GPT-5 resmi dirilis — temukan detailnya di halaman utama! 🚀', '⚡');
+  }, 3500);
+  setTimeout(() => {
+    showToast('🔴 Breaking News', 'Gempa 6,2 SR terjadi di Laut Jawa — tidak berpotensi tsunami.', '🔴');
+  }, 8000);
+
+  // === NEWSLETTER SUBMIT ===
+  function handleNewsletterSubmit() {
+    const email = document.getElementById('newsletter-email').value.trim();
+    const btn = document.getElementById('newsletter-submit');
+    if (!email || !email.includes('@')) {
+      showToast('❌ Email Tidak Valid', 'Masukkan alamat email yang benar.', '❌');
+      return;
+    }
+    btn.textContent = '✅ Terima kasih!';
+    btn.disabled = true;
+    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+    showToast('✅ Berhasil Berlangganan!', `Newsletter harian akan dikirim ke ${email}`, '📧');
+  }
+
+  // === PAGINATION ===
+  document.querySelectorAll('.page-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const parent = this.closest('.pagination');
+      parent.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+      if (!['‹', '›'].includes(this.textContent)) {
+        this.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // === SEARCH ===
+  const searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && searchInput.value.trim()) {
+      window.location.href = `kategori.html?q=${encodeURIComponent(searchInput.value.trim())}`;
+    }
+  });
+
+  // === ANIMATE ON SCROLL ===
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.news-card, .bento-item, .sidebar-widget').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // === STAT COUNTER ANIMATION ===
+  function animateCount(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start).toLocaleString('id-ID') + suffix;
+    }, 16);
+  }
+  setTimeout(() => {
+    animateCount(document.getElementById('stat-articles'), 2847);
+    animateCount(document.getElementById('stat-ai'), 2190);
+    animateCount(document.getElementById('stat-human'), 657);
+  }, 500);
+</script>
+
+</body>
+</html>

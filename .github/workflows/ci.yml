@@ -1,0 +1,176 @@
+name: CI/CD Pipeline — BeritaAI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ============================================================
+  # TEST JOB
+  # ============================================================
+  test:
+    name: 🧪 Test Suite (PHP 8.3)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: beritaai_test
+          POSTGRES_USER: beritaai
+          POSTGRES_PASSWORD: secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+
+    steps:
+      - name: 📦 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 🐘 Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo, pdo_pgsql, redis, bcmath, gd, zip, intl
+          coverage: xdebug
+
+      - name: 📋 Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: 📥 Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: 📋 Cache npm dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+      - name: 📦 Install npm dependencies
+        run: npm ci
+
+      - name: 🏗️ Build frontend assets
+        run: npm run build
+
+      - name: ⚙️ Copy .env for testing
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: 🔧 Configure test environment
+        run: |
+          sed -i 's/DB_CONNECTION=pgsql/DB_CONNECTION=pgsql/' .env
+          sed -i 's/DB_HOST=.*/DB_HOST=127.0.0.1/' .env
+          sed -i 's/DB_PORT=.*/DB_PORT=5432/' .env
+          sed -i 's/DB_DATABASE=.*/DB_DATABASE=beritaai_test/' .env
+          sed -i 's/DB_USERNAME=.*/DB_USERNAME=beritaai/' .env
+          sed -i 's/DB_PASSWORD=.*/DB_PASSWORD=secret/' .env
+          sed -i 's/QUEUE_CONNECTION=.*/QUEUE_CONNECTION=sync/' .env
+          sed -i 's/CACHE_STORE=.*/CACHE_STORE=array/' .env
+
+      - name: 🗄️ Run migrations
+        run: php artisan migrate --force
+
+      - name: 🌱 Seed test data
+        run: php artisan db:seed --class=TestSeeder --force
+
+      - name: 🧪 Run test suite
+        run: php artisan test --parallel --coverage-clover coverage.xml
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: beritaai_test
+          DB_USERNAME: beritaai
+          DB_PASSWORD: secret
+
+      - name: 📊 Upload coverage report
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.xml
+
+  # ============================================================
+  # STATIC ANALYSIS
+  # ============================================================
+  analyse:
+    name: 🔍 Static Analysis (Larastan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: vendor/bin/phpstan analyse --memory-limit=2G
+
+  # ============================================================
+  # LINT
+  # ============================================================
+  lint:
+    name: 🎨 Code Style (Pint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: vendor/bin/pint --test
+
+  # ============================================================
+  # DEPLOY TO VPS (only on main branch push)
+  # ============================================================
+  deploy:
+    name: 🚀 Deploy to Production VPS
+    runs-on: ubuntu-latest
+    needs: [test, analyse, lint]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: 📦 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 🐘 Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: 📦 Install npm
+        run: npm ci
+
+      - name: 🏗️ Build production assets
+        run: npm run build
+
+      - name: 🚀 Deploy via SSH (Zero Downtime)
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            cd /var/www/beritaai
+            git pull origin main
+            composer install --no-dev --optimize-autoloader --no-interaction
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            php artisan event:cache
+            php artisan migrate --force
+            php artisan queue:restart
+            php artisan horizon:terminate
+            sudo supervisorctl restart all
+            echo "✅ Deployment selesai: $(date)"
